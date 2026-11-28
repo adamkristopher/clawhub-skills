@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from dataforseo_client.rest import ApiException
 
 from core.client import get_client
-from core.storage import save_result
+from core.storage import save_result, should_save
 from config.settings import settings
 
 
@@ -17,7 +17,7 @@ def get_search_volume(
     keywords: List[str],
     location_name: str = None,
     language_name: str = None,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get search volume, CPC, and competition data for keywords.
@@ -26,7 +26,7 @@ def get_search_volume(
         keywords: List of keywords to analyze (max 700)
         location_name: Target location (default: United States)
         language_name: Target language (default: English)
-        save: Whether to save results to JSON file
+        save: Save to ./results (None: only if SAVE_RESULTS=true) to JSON file
 
     Returns:
         Dict containing search volume data for each keyword
@@ -47,7 +47,7 @@ def get_search_volume(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             keyword_preview = keywords[0] if keywords else "bulk"
             save_result(
                 result,
@@ -68,7 +68,7 @@ def get_keywords_for_site(
     target_domain: str,
     location_name: str = None,
     language_name: str = None,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get keywords associated with a specific domain.
@@ -77,7 +77,7 @@ def get_keywords_for_site(
         target_domain: Domain to analyze (e.g., "example.com")
         location_name: Target location
         language_name: Target language
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing keywords relevant to the domain
@@ -98,7 +98,7 @@ def get_keywords_for_site(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="keywords_data",
@@ -118,7 +118,7 @@ def get_ad_traffic_by_keywords(
     location_name: str = None,
     language_name: str = None,
     bid: float = 2.0,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Estimate advertising traffic potential for keywords.
@@ -128,7 +128,7 @@ def get_ad_traffic_by_keywords(
         location_name: Target location
         language_name: Target language
         bid: Maximum CPC bid for estimation
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing traffic estimates
@@ -150,7 +150,7 @@ def get_ad_traffic_by_keywords(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="keywords_data",
@@ -169,7 +169,7 @@ def get_keywords_for_keywords(
     keywords: List[str],
     location_name: str = None,
     language_name: str = None,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get keyword expansion ideas from Google Ads Keyword Planner.
@@ -178,7 +178,7 @@ def get_keywords_for_keywords(
         keywords: Seed keywords to expand (max 20)
         location_name: Target location
         language_name: Target language
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing expanded keyword ideas
@@ -199,7 +199,7 @@ def get_keywords_for_keywords(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="keywords_data",

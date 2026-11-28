@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from dataforseo_client.rest import ApiException
 
 from core.client import get_client
-from core.storage import save_result
+from core.storage import save_result, should_save
 from config.settings import settings
 
 
@@ -18,7 +18,7 @@ def get_keyword_overview(
     location_name: str = None,
     language_name: str = None,
     include_serp_info: bool = False,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get comprehensive keyword data including search volume, CPC, competition, and search intent.
@@ -28,7 +28,7 @@ def get_keyword_overview(
         location_name: Target location
         language_name: Target language
         include_serp_info: Include SERP features data
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing comprehensive keyword metrics
@@ -50,7 +50,7 @@ def get_keyword_overview(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="labs",
@@ -73,7 +73,7 @@ def get_keyword_suggestions(
     include_seed_keyword: bool = True,
     include_serp_info: bool = False,
     limit: int = 100,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get keyword suggestions based on a seed keyword.
@@ -87,7 +87,7 @@ def get_keyword_suggestions(
         include_seed_keyword: Include metrics for the seed keyword
         include_serp_info: Include SERP data for each keyword
         limit: Maximum results (max 1000)
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing keyword suggestions with metrics
@@ -111,7 +111,7 @@ def get_keyword_suggestions(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="labs",
@@ -134,7 +134,7 @@ def get_keyword_ideas(
     include_serp_info: bool = False,
     closely_variants: bool = False,
     limit: int = 700,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get keyword ideas that fall into the same category as seed keywords.
@@ -149,7 +149,7 @@ def get_keyword_ideas(
         include_serp_info: Include SERP data
         closely_variants: Use phrase-match (True) vs broad-match (False)
         limit: Maximum results (max 1000)
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing keyword ideas with metrics
@@ -173,7 +173,7 @@ def get_keyword_ideas(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="labs",
@@ -197,7 +197,7 @@ def get_related_keywords(
     include_seed_keyword: bool = True,
     include_serp_info: bool = False,
     limit: int = 100,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get related keywords from Google's "searches related to" feature.
@@ -212,7 +212,7 @@ def get_related_keywords(
         include_seed_keyword: Include seed keyword metrics
         include_serp_info: Include SERP data
         limit: Maximum results (max 1000)
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing related keywords with metrics
@@ -237,7 +237,7 @@ def get_related_keywords(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="labs",
@@ -257,7 +257,7 @@ def get_bulk_keyword_difficulty(
     keywords: List[str],
     location_name: str = None,
     language_name: str = None,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get keyword difficulty scores for multiple keywords.
@@ -268,7 +268,7 @@ def get_bulk_keyword_difficulty(
         keywords: List of keywords (max 1000)
         location_name: Target location
         language_name: Target language
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing keyword difficulty scores
@@ -289,7 +289,7 @@ def get_bulk_keyword_difficulty(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="labs",
@@ -310,7 +310,7 @@ def get_historical_search_volume(
     location_name: str = None,
     language_name: str = None,
     include_serp_info: bool = False,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get historical search volume and trend data for keywords.
@@ -322,7 +322,7 @@ def get_historical_search_volume(
         location_name: Target location
         language_name: Target language
         include_serp_info: Include SERP features
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing historical search volume with monthly breakdowns
@@ -344,7 +344,7 @@ def get_historical_search_volume(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="labs",
@@ -364,7 +364,7 @@ def get_search_intent(
     keywords: List[str],
     location_name: str = None,
     language_name: str = None,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get search intent classification for keywords.
@@ -375,7 +375,7 @@ def get_search_intent(
         keywords: List of keywords (max 1000)
         location_name: Target location
         language_name: Target language
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing search intent classifications
@@ -396,7 +396,7 @@ def get_search_intent(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="labs",
@@ -417,7 +417,7 @@ def get_domain_keywords(
     location_name: str = None,
     language_name: str = None,
     limit: int = 100,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get keywords that a domain ranks for in organic search.
@@ -427,7 +427,7 @@ def get_domain_keywords(
         location_name: Target location
         language_name: Target language
         limit: Maximum results
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing keywords the domain ranks for
@@ -449,7 +449,7 @@ def get_domain_keywords(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="labs",
@@ -469,7 +469,7 @@ def get_competitors(
     location_name: str = None,
     language_name: str = None,
     limit: int = 20,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Find domains that compete for the same keywords.
@@ -479,7 +479,7 @@ def get_competitors(
         location_name: Target location
         language_name: Target language
         limit: Maximum competitors to return
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing competitor domains and their metrics
@@ -501,7 +501,7 @@ def get_competitors(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="labs",

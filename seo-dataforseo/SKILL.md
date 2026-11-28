@@ -1,15 +1,49 @@
 ---
 name: seo-dataforseo
-description: "SEO keyword research using the DataForSEO API. Perform keyword analysis, YouTube keyword research, competitor analysis, SERP analysis, and trend tracking. Use when the user asks to: research keywords, analyze search volume/CPC/competition, find keyword suggestions, check keyword difficulty, analyze competitors, get trending topics, do YouTube SEO research, or optimize landing page keywords. Requires a DataForSEO API account and credentials in .env file."
+description: "SEO keyword research with the DataForSEO API: search volume, CPC, keyword ideas, difficulty, intent, SERP and YouTube rankings, competitor domains and Google Trends. Use when the user asks to research keywords, check search volume or difficulty, analyze competitors, find trending topics, or plan YouTube or landing-page SEO. Sends the user's keywords and domains to DataForSEO (a paid API) using their DataForSEO login from .env. Saves nothing to disk unless SAVE_RESULTS=true."
+version: 1.1.0
+homepage: https://github.com/adamkristopher/clawhub-skills/tree/main/seo-dataforseo
+metadata:
+  openclaw:
+    homepage: https://github.com/adamkristopher/clawhub-skills/tree/main/seo-dataforseo
+    primaryEnv: DATAFORSEO_PASSWORD
+    requires:
+      bins:
+        - python3
+        - pip
+      env:
+        - DATAFORSEO_LOGIN
+        - DATAFORSEO_PASSWORD
+    envVars:
+      - name: DATAFORSEO_LOGIN
+        required: true
+        description: DataForSEO API login (your account email). Sent only to api.dataforseo.com.
+      - name: DATAFORSEO_PASSWORD
+        required: true
+        description: DataForSEO API password (not your dashboard password). Sent only to api.dataforseo.com.
+      - name: SAVE_RESULTS
+        required: false
+        description: Set to true to save every result as JSON under ./results. Off by default.
+      - name: RESULTS_DIR
+        required: false
+        description: Where saved results go if SAVE_RESULTS is true. Default ./results in the working directory.
 ---
 
 # SEO Keyword Research (DataForSEO)
 
+## What this skill does with your data
+
+- **Network:** every function calls the DataForSEO API (`https://api.dataforseo.com`) and nothing else. DataForSEO bills your account per request.
+- **What's sent:** the keywords, seed terms, competitor domains, location and language you ask about, plus your DataForSEO login. Don't research anything you wouldn't share with DataForSEO.
+- **Credentials:** read from `.env` in the working directory (`DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`). Use DataForSEO's API password, never your account password, and keep `.env` out of version control.
+- **Files:** nothing is written unless you opt in (below). Saved files are readable only by you (0600) and can only go in the `results/` folders listed below.
+
 ## Setup
 
-Install dependencies:
+Install the pinned dependencies (a virtual environment is best):
 
 ```bash
+python3 -m venv .venv && . .venv/bin/activate
 pip install -r scripts/requirements.txt
 ```
 
@@ -21,6 +55,8 @@ DATAFORSEO_PASSWORD=your_api_password
 ```
 
 Get credentials from: https://app.dataforseo.com/api-access
+
+To keep results on disk, also add `SAVE_RESULTS=true` (see Results Storage).
 
 ## Quick Start
 
@@ -46,16 +82,15 @@ result = keyword_research("AI website builders")
 
 ## Workflow Pattern
 
-Every research task follows three phases:
+Every research task follows two phases:
 
 ### 1. Research
-Run API functions. Each function call hits the DataForSEO API and returns structured data.
+Run API functions. Each call hits the DataForSEO API and returns structured data to you. Nothing is written to disk.
 
-### 2. Auto-Save
-All results automatically save as timestamped JSON files to `results/{category}/`. File naming pattern: `YYYYMMDD_HHMMSS__operation__keyword__extra_info.json`
+### 2. Summarize
+Summarize the returned data for the user: data tables, ranked opportunities and recommendations. Write a summary file only if the user asks for one.
 
-### 3. Summarize
-After research, read the saved JSON files and create a markdown summary in `results/summary/` with data tables, ranked opportunities, and strategic recommendations.
+**Saving (opt-in):** with `SAVE_RESULTS=true` in `.env`, or `save=True` on an API function, each result is also saved as timestamped JSON in `results/{category}/` (`YYYYMMDD_HHMMSS__operation__keyword__extra_info.json`).
 
 ## High-Level Functions
 
@@ -78,9 +113,9 @@ All functions accept an optional `location_name` parameter (default: "United Sta
 
 For granular control, import specific functions from the API modules. See [references/api-reference.md](references/api-reference.md) for the complete list of 25 API functions with parameters, limits, and examples.
 
-## Results Storage
+## Results Storage (only if you opt in)
 
-Results auto-save to `results/` with this structure:
+Off by default. With `SAVE_RESULTS=true` (or `save=True` on a call), results are saved to `results/` (or `RESULTS_DIR`) with this structure. Categories are fixed: other names are refused, and files are only read from inside `results/`.
 
 ```
 results/
@@ -120,7 +155,7 @@ data = load_latest("labs", "keyword_suggestions")
 
 ## Creating Summaries
 
-After running research, create a markdown summary document in `results/summary/`. Include:
+When the user wants a summary file, write it to `results/summary/` (and tell them where). Include:
 
 - **Data tables** with volumes, CPC, competition, difficulty
 - **Ranked lists** of opportunities (sorted by volume or opportunity score)
@@ -132,7 +167,7 @@ Name the summary file descriptively (e.g., `results/summary/ai-tools-keyword-res
 ## Tips
 
 1. **Be specific** — "Get keyword suggestions for 'AI website builders'" works better than "research AI stuff"
-2. **Request summaries** — Always create a summary document after research, named specifically
+2. **Request summaries** — Ask for a summary document after research if you want one on disk
 3. **Batch related keywords** — Pass multiple related keywords at once for comparison
 4. **Specify the goal** — "for a YouTube video" vs "for a landing page" changes which data matters most
 5. **Ask for competition analysis** — "Show me what videos are ranking" helps identify content gaps

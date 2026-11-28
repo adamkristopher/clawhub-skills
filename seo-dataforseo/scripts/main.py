@@ -2,7 +2,8 @@
 DataForSEO API Toolkit - Main Entry Point
 
 Simple interface for keyword research across YouTube, landing pages, and site pages.
-All results are automatically saved to the /results directory with timestamps.
+Results are returned, not saved. Set SAVE_RESULTS=true in .env (or pass save=True to an
+API function) to keep timestamped JSON copies in ./results.
 
 Usage:
     from main import *
@@ -472,5 +473,6 @@ Usage:
   from main import *
   result = keyword_research("your keyword here")
 
-All results are automatically saved to /results directory.
+Results are returned, not saved. Set SAVE_RESULTS=true in .env to keep
+JSON copies in ./results (readable only by you).
 """)

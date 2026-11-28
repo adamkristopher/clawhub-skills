@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from dataforseo_client.rest import ApiException
 
 from core.client import get_client
-from core.storage import save_result
+from core.storage import save_result, should_save
 from config.settings import settings
 
 
@@ -21,7 +21,7 @@ def get_trends_explore(
     date_from: str = None,
     date_to: str = None,
     category_code: int = None,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get Google Trends data for keywords.
@@ -36,7 +36,7 @@ def get_trends_explore(
         date_from: Custom start date (yyyy-mm-dd), overrides time_range
         date_to: Custom end date (yyyy-mm-dd)
         category_code: Google Trends category filter
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing trend graph data, regional interest, related topics and queries
@@ -69,7 +69,7 @@ def get_trends_explore(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="trends",
@@ -89,7 +89,7 @@ def get_youtube_trends(
     keywords: List[str],
     location_name: str = None,
     time_range: str = "past_12_months",
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get YouTube-specific trend data for keywords.
@@ -100,7 +100,7 @@ def get_youtube_trends(
         keywords: List of keywords to compare (max 5)
         location_name: Target location
         time_range: Time range for trend data
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing YouTube trend data
@@ -121,7 +121,7 @@ def get_news_trends(
     keywords: List[str],
     location_name: str = None,
     time_range: str = "past_12_months",
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get Google News trend data for keywords.
@@ -130,7 +130,7 @@ def get_news_trends(
         keywords: List of keywords to compare (max 5)
         location_name: Target location
         time_range: Time range for trend data
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing news trend data
@@ -151,7 +151,7 @@ def get_shopping_trends(
     keywords: List[str],
     location_name: str = None,
     time_range: str = "past_12_months",
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get Google Shopping trend data for keywords.
@@ -160,7 +160,7 @@ def get_shopping_trends(
         keywords: List of keywords to compare (max 5)
         location_name: Target location
         time_range: Time range for trend data
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing shopping/e-commerce trend data
@@ -182,7 +182,7 @@ def compare_keyword_trends(
     location_name: str = None,
     search_types: List[str] = None,
     time_range: str = "past_12_months",
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Dict[str, Any]]:
     """
     Compare keyword trends across multiple search types.
@@ -192,7 +192,7 @@ def compare_keyword_trends(
         location_name: Target location
         search_types: List of search types to compare (defaults to web, youtube)
         time_range: Time range
-        save: Whether to save individual results
+        save: Save each result to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict with search_type keys and trend data values
@@ -221,14 +221,14 @@ def compare_keyword_trends(
 
 def get_trending_now(
     location_name: str = None,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get currently trending searches.
 
     Args:
         location_name: Target location
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing trending searches
@@ -246,7 +246,7 @@ def get_trending_now(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="trends",

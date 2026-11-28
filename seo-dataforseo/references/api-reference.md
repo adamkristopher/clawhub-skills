@@ -24,7 +24,7 @@ Get search volume, CPC, and competition data for keywords.
 | `keywords` | `List[str]` | required | Keywords to analyze (max 700) |
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with search volume, CPC, and competition for each keyword.
 
@@ -37,7 +37,7 @@ Get keywords associated with a specific domain.
 | `target_domain` | `str` | required | Domain to analyze (e.g., "example.com") |
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with keywords relevant to the domain.
 
@@ -51,7 +51,7 @@ Estimate advertising traffic potential for keywords at a given CPC bid.
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
 | `bid` | `float` | `2.0` | Maximum CPC bid for estimation |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with traffic estimates for the given bid.
 
@@ -64,7 +64,7 @@ Get keyword expansion ideas from Google Ads Keyword Planner.
 | `keywords` | `List[str]` | required | Seed keywords (max 20) |
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with expanded keyword ideas.
 
@@ -84,7 +84,7 @@ Comprehensive keyword data: search volume, CPC, competition, and search intent.
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
 | `include_serp_info` | `bool` | `False` | Include SERP features data |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with comprehensive keyword metrics.
 
@@ -100,7 +100,7 @@ Get long-tail keyword suggestions based on a seed keyword.
 | `include_seed_keyword` | `bool` | `True` | Include seed keyword metrics |
 | `include_serp_info` | `bool` | `False` | Include SERP data per keyword |
 | `limit` | `int` | `100` | Max results (max 1000) |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with keyword suggestions and metrics.
 
@@ -116,7 +116,7 @@ Get keyword ideas from the same category as seed keywords. Goes beyond semantic 
 | `include_serp_info` | `bool` | `False` | Include SERP data |
 | `closely_variants` | `bool` | `False` | Phrase-match (True) vs broad-match (False) |
 | `limit` | `int` | `700` | Max results (max 1000) |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with keyword ideas and metrics.
 
@@ -133,7 +133,7 @@ Get keywords from Google's "searches related to" feature using depth-first searc
 | `include_seed_keyword` | `bool` | `True` | Include seed keyword metrics |
 | `include_serp_info` | `bool` | `False` | Include SERP data |
 | `limit` | `int` | `100` | Max results (max 1000) |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with related keywords and metrics.
 
@@ -146,7 +146,7 @@ Get keyword difficulty scores (0-100) indicating how hard it is to rank in the t
 | `keywords` | `List[str]` | required | Keywords to analyze (max 1000) |
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with difficulty scores for each keyword.
 
@@ -160,7 +160,7 @@ Get monthly search volume data since 2019.
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
 | `include_serp_info` | `bool` | `False` | Include SERP features |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with historical search volume and monthly breakdowns.
 
@@ -173,7 +173,7 @@ Classify keywords as informational, navigational, transactional, or commercial.
 | `keywords` | `List[str]` | required | Keywords to classify (max 1000) |
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with intent classifications for each keyword.
 
@@ -187,7 +187,7 @@ Get keywords that a domain ranks for in organic search.
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
 | `limit` | `int` | `100` | Max results |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with keywords the domain ranks for.
 
@@ -201,7 +201,7 @@ Find domains that compete for the same keywords.
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
 | `limit` | `int` | `20` | Max competitors to return |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with competitor domains and their metrics.
 
@@ -222,7 +222,7 @@ Get Google organic search results for a keyword.
 | `language_name` | `str` | "English" | Target language |
 | `depth` | `int` | `100` | Number of results (max 700) |
 | `device` | `str` | `"desktop"` | `"desktop"` or `"mobile"` |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with SERP data including rankings, URLs, titles, and SERP features.
 
@@ -237,7 +237,7 @@ Get YouTube organic search results for a keyword.
 | `language_name` | `str` | "English" | Target language |
 | `depth` | `int` | `20` | Number of results (max 700, billed per 20) |
 | `device` | `str` | `"desktop"` | `"desktop"` or `"mobile"` |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with YouTube video rankings, titles, channels, views.
 
@@ -251,7 +251,7 @@ Get Google Maps/Local search results.
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
 | `depth` | `int` | `20` | Number of results |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with local business listings.
 
@@ -265,7 +265,7 @@ Get Google News search results.
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
 | `depth` | `int` | `100` | Number of results |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with news articles and rankings.
 
@@ -279,7 +279,7 @@ Get Google Images search results.
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
 | `depth` | `int` | `100` | Number of results |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with image results including URLs, titles, sources.
 
@@ -292,7 +292,7 @@ Get Google SERP focused on featured snippets and SERP features. Returns top 10 r
 | `keyword` | `str` | required | Search query (ideally a question) |
 | `location_name` | `str` | "United States" | Target location |
 | `language_name` | `str` | "English" | Target language |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with SERP data including featured snippet details.
 
@@ -315,7 +315,7 @@ Get Google Trends data for keywords.
 | `date_from` | `str` | `None` | Custom start date (yyyy-mm-dd), overrides time_range |
 | `date_to` | `str` | `None` | Custom end date (yyyy-mm-dd) |
 | `category_code` | `int` | `None` | Google Trends category filter |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with trend graphs, regional interest, related topics and queries.
 
@@ -328,7 +328,7 @@ YouTube-specific trend data. Convenience wrapper for `get_trends_explore` with `
 | `keywords` | `List[str]` | required | Keywords to compare (max 5) |
 | `location_name` | `str` | "United States" | Target location |
 | `time_range` | `str` | `"past_12_months"` | Time range |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with YouTube trend data.
 
@@ -341,7 +341,7 @@ Google News trend data. Convenience wrapper for `get_trends_explore` with `searc
 | `keywords` | `List[str]` | required | Keywords to compare (max 5) |
 | `location_name` | `str` | "United States" | Target location |
 | `time_range` | `str` | `"past_12_months"` | Time range |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with news trend data.
 
@@ -354,7 +354,7 @@ Google Shopping trend data. Convenience wrapper for `get_trends_explore` with `s
 | `keywords` | `List[str]` | required | Keywords to compare (max 5) |
 | `location_name` | `str` | "United States" | Target location |
 | `time_range` | `str` | `"past_12_months"` | Time range |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with shopping/e-commerce trend data.
 
@@ -368,7 +368,7 @@ Compare keyword trends across multiple search platforms.
 | `location_name` | `str` | "United States" | Target location |
 | `search_types` | `List[str]` | `["web", "youtube"]` | Platforms to compare |
 | `time_range` | `str` | `"past_12_months"` | Time range |
-| `save` | `bool` | `True` | Save individual results |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with search_type keys and trend data values.
 
@@ -379,6 +379,6 @@ Get currently trending searches in real-time.
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `location_name` | `str` | "United States" | Target location |
-| `save` | `bool` | `True` | Save results to JSON |
+| `save` | `bool` | `None` (follows `SAVE_RESULTS`, off) | Save results to JSON in `results/` |
 
 **Returns:** Dict with currently trending searches.

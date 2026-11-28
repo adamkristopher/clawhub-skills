@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from dataforseo_client.rest import ApiException
 
 from core.client import get_client
-from core.storage import save_result
+from core.storage import save_result, should_save
 from config.settings import settings
 
 
@@ -19,7 +19,7 @@ def get_google_serp(
     language_name: str = None,
     depth: int = 100,
     device: str = "desktop",
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get Google organic search results for a keyword.
@@ -30,7 +30,7 @@ def get_google_serp(
         language_name: Target language
         depth: Number of results (max 700)
         device: Device type ("desktop" or "mobile")
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing SERP data with rankings, URLs, titles, and SERP features
@@ -53,7 +53,7 @@ def get_google_serp(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="serp",
@@ -75,7 +75,7 @@ def get_youtube_serp(
     language_name: str = None,
     depth: int = 20,
     device: str = "desktop",
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get YouTube organic search results for a keyword.
@@ -86,7 +86,7 @@ def get_youtube_serp(
         language_name: Target language
         depth: Number of results (max 700, billed per 20)
         device: Device type ("desktop" or "mobile")
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing YouTube video rankings with titles, channels, views, etc.
@@ -109,7 +109,7 @@ def get_youtube_serp(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="serp",
@@ -130,7 +130,7 @@ def get_google_maps_serp(
     location_name: str = None,
     language_name: str = None,
     depth: int = 20,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get Google Maps/Local search results for a keyword.
@@ -140,7 +140,7 @@ def get_google_maps_serp(
         location_name: Target location
         language_name: Target language
         depth: Number of results
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing local business listings
@@ -162,7 +162,7 @@ def get_google_maps_serp(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="serp",
@@ -182,7 +182,7 @@ def get_google_news_serp(
     location_name: str = None,
     language_name: str = None,
     depth: int = 100,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get Google News search results for a keyword.
@@ -192,7 +192,7 @@ def get_google_news_serp(
         location_name: Target location
         language_name: Target language
         depth: Number of results
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing news articles and their rankings
@@ -214,7 +214,7 @@ def get_google_news_serp(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="serp",
@@ -234,7 +234,7 @@ def get_google_images_serp(
     location_name: str = None,
     language_name: str = None,
     depth: int = 100,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get Google Images search results for a keyword.
@@ -244,7 +244,7 @@ def get_google_images_serp(
         location_name: Target location
         language_name: Target language
         depth: Number of results
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing image results with URLs, titles, sources
@@ -266,7 +266,7 @@ def get_google_images_serp(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="serp",
@@ -285,7 +285,7 @@ def get_featured_snippet(
     keyword: str,
     location_name: str = None,
     language_name: str = None,
-    save: bool = True
+    save: Optional[bool] = None
 ) -> Dict[str, Any]:
     """
     Get Google SERP with focus on featured snippets and SERP features.
@@ -294,7 +294,7 @@ def get_featured_snippet(
         keyword: Search query (ideally a question)
         location_name: Target location
         language_name: Target language
-        save: Whether to save results
+        save: Save to ./results (None: only if SAVE_RESULTS=true)
 
     Returns:
         Dict containing SERP data with featured snippet details
@@ -317,7 +317,7 @@ def get_featured_snippet(
 
         result = response.to_dict() if hasattr(response, 'to_dict') else response
 
-        if save:
+        if should_save(save):
             save_result(
                 result,
                 category="serp",
