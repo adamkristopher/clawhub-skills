@@ -36,7 +36,7 @@ def get_trends_explore(
         date_from: Custom start date (yyyy-mm-dd), overrides time_range
         date_to: Custom end date (yyyy-mm-dd)
         category_code: Google Trends category filter
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing trend graph data, regional interest, related topics and queries
@@ -100,7 +100,7 @@ def get_youtube_trends(
         keywords: List of keywords to compare (max 5)
         location_name: Target location
         time_range: Time range for trend data
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing YouTube trend data
@@ -130,7 +130,7 @@ def get_news_trends(
         keywords: List of keywords to compare (max 5)
         location_name: Target location
         time_range: Time range for trend data
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing news trend data
@@ -160,7 +160,7 @@ def get_shopping_trends(
         keywords: List of keywords to compare (max 5)
         location_name: Target location
         time_range: Time range for trend data
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing shopping/e-commerce trend data
@@ -192,7 +192,7 @@ def compare_keyword_trends(
         location_name: Target location
         search_types: List of search types to compare (defaults to web, youtube)
         time_range: Time range
-        save: Save each result to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict with search_type keys and trend data values
@@ -228,7 +228,7 @@ def get_trending_now(
 
     Args:
         location_name: Target location
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing trending searches

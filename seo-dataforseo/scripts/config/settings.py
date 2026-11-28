@@ -20,9 +20,9 @@ class Settings:
     DEFAULT_LANGUAGE_NAME: str = "English"
     DEFAULT_LANGUAGE_CODE: str = "en"
 
-    # Results storage: off unless SAVE_RESULTS=true (or a call passes save=True).
+    # Results storage: off unless SAVE_RESULTS=true; nothing else turns it on.
     # Saved results go to ./results in the current working directory, readable only by you.
-    SAVE_RESULTS: bool = os.getenv("SAVE_RESULTS", "").strip().lower() in ("1", "true", "yes", "on")
+    SAVE_RESULTS: bool = os.getenv("SAVE_RESULTS", "").strip().lower() == "true"
     RESULTS_DIR: Path = Path(os.getenv("RESULTS_DIR", "") or (Path.cwd() / "results"))
 
     # API limits (for reference)

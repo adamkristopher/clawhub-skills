@@ -1,7 +1,7 @@
 ---
 name: youtube-analytics
 description: "YouTube Data API v3 analytics toolkit: channel stats, video performance, channel comparisons, video and channel search, and recent uploads. Use when the user asks to analyze or compare YouTube channels or videos, or search YouTube. Read-only: uses the user's YouTube Data API key from .env and only public YouTube data. Saves nothing to disk unless SAVE_RESULTS=true."
-version: 1.1.0
+version: 1.1.1
 homepage: https://github.com/adamkristopher/clawhub-skills/tree/main/youtube-analytics
 metadata:
   openclaw:
@@ -22,7 +22,7 @@ metadata:
         description: Default number of results for list queries (default 50).
       - name: SAVE_RESULTS
         required: false
-        description: Set to true to save every result as JSON under ./results. Off by default.
+        description: The only way to turn saving on - set to true to save results as JSON under ./results. Off by default. A call's save false can still skip saving.
       - name: RESULTS_DIR
         required: false
         description: Where saved results go if SAVE_RESULTS is true. Default ./results in the working directory.
@@ -36,7 +36,7 @@ metadata:
 - **What's sent:** the channel IDs, video IDs and search terms you ask about, plus your API key. Results are public YouTube data.
 - **Credentials:** `YOUTUBE_API_KEY` from `.env` in the working directory. In Google Cloud Console, restrict the key to the YouTube Data API v3 (and, ideally, to your IP). Keep `.env` out of version control.
 - **Quota:** each call uses your Google Cloud project's YouTube API quota.
-- **Files:** nothing is written unless you opt in (below). Saved files are readable only by you (0600) and can only go in the `results/` folders listed below.
+- **Files:** nothing is written unless you set `SAVE_RESULTS=true`; no function argument can turn saving on. Saved files are readable only by you (0600) and can only go in the `results/` folders listed below.
 
 ## Setup
 
@@ -94,7 +94,7 @@ Run API functions. Each call hits the YouTube Data API and returns structured da
 ### 2. Summarize
 Summarize the returned data for the user: tables, comparisons and insights. Write a summary file only if the user asks for one.
 
-**Saving (opt-in):** with `SAVE_RESULTS=true` in `.env`, or `save: true` on an API function, results are also saved as JSON in `results/{category}/`: named results as `{sanitized_name}.json`, others as `YYYYMMDD_HHMMSS__{operation}.json`.
+**Saving (opt-in):** only with `SAVE_RESULTS=true` in `.env` are results also saved as JSON in `results/{category}/`: named results as `{sanitized_name}.json`, others as `YYYYMMDD_HHMMSS__{operation}.json`.
 
 ## High-Level Functions
 
@@ -135,7 +135,7 @@ For granular control, import specific functions from the API modules. See [refer
 
 ## Results Storage (only if you opt in)
 
-Off by default. With `SAVE_RESULTS=true` (or `save: true` on a call), results are saved to `results/` (or `RESULTS_DIR`) with this structure. Categories are fixed (`channels`, `videos`, `search`, `summaries`): other names are refused, and `loadResult` only reads files inside `results/`.
+Off by default. Only with `SAVE_RESULTS=true` are results saved to `results/` (or `RESULTS_DIR`) with this structure. Categories are fixed (`channels`, `videos`, `search`, `summaries`): other names are refused, and `loadResult` only reads files inside `results/`.
 
 ```
 results/

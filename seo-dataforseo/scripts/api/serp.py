@@ -30,7 +30,7 @@ def get_google_serp(
         language_name: Target language
         depth: Number of results (max 700)
         device: Device type ("desktop" or "mobile")
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing SERP data with rankings, URLs, titles, and SERP features
@@ -86,7 +86,7 @@ def get_youtube_serp(
         language_name: Target language
         depth: Number of results (max 700, billed per 20)
         device: Device type ("desktop" or "mobile")
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing YouTube video rankings with titles, channels, views, etc.
@@ -140,7 +140,7 @@ def get_google_maps_serp(
         location_name: Target location
         language_name: Target language
         depth: Number of results
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing local business listings
@@ -192,7 +192,7 @@ def get_google_news_serp(
         location_name: Target location
         language_name: Target language
         depth: Number of results
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing news articles and their rankings
@@ -244,7 +244,7 @@ def get_google_images_serp(
         location_name: Target location
         language_name: Target language
         depth: Number of results
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing image results with URLs, titles, sources
@@ -294,7 +294,7 @@ def get_featured_snippet(
         keyword: Search query (ideally a question)
         location_name: Target location
         language_name: Target language
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing SERP data with featured snippet details

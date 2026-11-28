@@ -1,7 +1,8 @@
 /**
  * Storage Module - Save results to JSON files with metadata, only when asked
  *
- * Saving is off unless SAVE_RESULTS=true (or a call passes save: true). Files go only in the
+ * Saving is off unless SAVE_RESULTS=true, and nothing else turns it on: saveResult checks it itself and
+ * writes nothing otherwise. A call's `save: false` can skip saving when it's on. Files go only in the
  * categories below, under resultsDir, and are readable only by the current user (0600).
  */
 
@@ -13,7 +14,7 @@ import { getSettings } from '../config/settings.js';
 export const RESULT_CATEGORIES = ['reports', 'realtime', 'searchconsole', 'indexing', 'metadata', 'summaries'] as const;
 export type ResultCategory = (typeof RESULT_CATEGORIES)[number];
 
-/** Whether results are saved by default: only if SAVE_RESULTS=true in the environment or .env */
+/** Whether saving is on: only if SAVE_RESULTS=true in the environment or .env */
 export function savingEnabled(): boolean {
   return getSettings().saveResults;
 }
@@ -85,16 +86,20 @@ function sanitizeFilename(str: string): string {
  * @param category - Category directory (e.g., 'reports', 'realtime')
  * @param operation - Operation name (e.g., 'page_views', 'traffic_sources')
  * @param extraInfo - Optional extra info for filename
- * @returns The full path to the saved file
+ * @returns The full path to the saved file, or null when SAVE_RESULTS isn't true (nothing written)
  */
 export function saveResult<T>(
   data: T,
   category: string,
   operation: string,
   extraInfo?: string
-): string {
+): string | null {
   const settings = getSettings();
   const dir = categoryDir(category);
+  // The only switch: without SAVE_RESULTS=true nothing is written, whatever the caller asked
+  if (!settings.saveResults) {
+    return null;
+  }
 
   // Ensure category directory exists, private to this user
   if (!existsSync(dir)) {

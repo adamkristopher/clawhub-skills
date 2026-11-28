@@ -22,7 +22,7 @@ export interface Settings {
   defaultDateRange: string;
   /** Directory path for storing results (RESULTS_DIR, default ./results) */
   resultsDir: string;
-  /** Save results to resultsDir by default: only if SAVE_RESULTS=true */
+  /** Results are saved to resultsDir only if SAVE_RESULTS=true; nothing else turns saving on */
   saveResults: boolean;
   /** Search Console site URL (e.g., "https://example.com") */
   siteUrl: string;
@@ -46,7 +46,7 @@ export function getSettings(): Settings {
     privateKey: (process.env.GA4_PRIVATE_KEY || '').replace(/\\n/g, '\n'),
     defaultDateRange: process.env.GA4_DEFAULT_DATE_RANGE || '30d',
     resultsDir: process.env.RESULTS_DIR || join(process.cwd(), 'results'),
-    saveResults: ['1', 'true', 'yes', 'on'].includes((process.env.SAVE_RESULTS || '').trim().toLowerCase()),
+    saveResults: (process.env.SAVE_RESULTS || '').trim().toLowerCase() === 'true',
     siteUrl: process.env.SEARCH_CONSOLE_SITE_URL || '',
   };
 }

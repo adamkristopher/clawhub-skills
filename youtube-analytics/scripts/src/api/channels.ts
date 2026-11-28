@@ -9,7 +9,7 @@ import { saveResult, savingEnabled } from '../core/storage.js';
  * Channel options
  */
 export interface ChannelOptions {
-  /** Save to resultsDir as JSON (default: only if SAVE_RESULTS=true) */
+  /** false skips saving; results are saved only when SAVE_RESULTS=true */
   save?: boolean;
 }
 

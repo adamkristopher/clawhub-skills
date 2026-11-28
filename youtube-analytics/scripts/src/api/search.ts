@@ -14,7 +14,7 @@ export interface SearchOptions {
   publishedAfter?: string;
   publishedBefore?: string;
   order?: 'date' | 'rating' | 'relevance' | 'title' | 'videoCount' | 'viewCount';
-  /** Save to resultsDir as JSON (default: only if SAVE_RESULTS=true) */
+  /** false skips saving; results are saved only when SAVE_RESULTS=true */
   save?: boolean;
 }
 

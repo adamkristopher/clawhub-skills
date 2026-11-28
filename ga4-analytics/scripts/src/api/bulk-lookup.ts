@@ -18,7 +18,7 @@ export interface BulkLookupOptions {
   dateRange?: string | DateRange;
   /** Custom metrics to retrieve (defaults to standard page metrics) */
   metrics?: string[];
-  /** Save to resultsDir as JSON (default: only if SAVE_RESULTS=true) */
+  /** false skips saving; results are saved only when SAVE_RESULTS=true */
   save?: boolean;
 }
 

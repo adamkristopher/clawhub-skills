@@ -21,8 +21,8 @@ def saving_enabled() -> bool:
 
 
 def should_save(save: Optional[bool]) -> bool:
-    """A call's save flag: True or False as given, None follows SAVE_RESULTS (off unless set)."""
-    return saving_enabled() if save is None else bool(save)
+    """Saving happens only when SAVE_RESULTS=true; a call's save=False can skip it, nothing can force it."""
+    return saving_enabled() and save is not False
 
 
 def _results_root() -> Path:
@@ -65,9 +65,9 @@ def save_result(
     operation: str,
     keyword: Optional[str] = None,
     extra_info: Optional[str] = None
-) -> Path:
+) -> Optional[Path]:
     """
-    Save API result to JSON file.
+    Save API result to JSON file, only when SAVE_RESULTS=true (otherwise writes nothing, returns None).
 
     Args:
         data: The API response data to save
@@ -79,6 +79,10 @@ def save_result(
     Returns:
         Path to the saved file
     """
+    # The only switch: without SAVE_RESULTS=true nothing is written, whatever the caller asked
+    if not saving_enabled():
+        return None
+
     # Ensure results directory exists (private to this user)
     category_dir = _category_dir(category)
     category_dir.mkdir(parents=True, exist_ok=True, mode=0o700)

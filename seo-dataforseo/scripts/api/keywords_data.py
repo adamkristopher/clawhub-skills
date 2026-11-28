@@ -26,7 +26,7 @@ def get_search_volume(
         keywords: List of keywords to analyze (max 700)
         location_name: Target location (default: United States)
         language_name: Target language (default: English)
-        save: Save to ./results (None: only if SAVE_RESULTS=true) to JSON file
+        save: False skips saving; results are saved only when SAVE_RESULTS=true to JSON file
 
     Returns:
         Dict containing search volume data for each keyword
@@ -77,7 +77,7 @@ def get_keywords_for_site(
         target_domain: Domain to analyze (e.g., "example.com")
         location_name: Target location
         language_name: Target language
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing keywords relevant to the domain
@@ -128,7 +128,7 @@ def get_ad_traffic_by_keywords(
         location_name: Target location
         language_name: Target language
         bid: Maximum CPC bid for estimation
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing traffic estimates
@@ -178,7 +178,7 @@ def get_keywords_for_keywords(
         keywords: Seed keywords to expand (max 20)
         location_name: Target location
         language_name: Target language
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing expanded keyword ideas

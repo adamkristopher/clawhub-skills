@@ -2,8 +2,8 @@
 DataForSEO API Toolkit - Main Entry Point
 
 Simple interface for keyword research across YouTube, landing pages, and site pages.
-Results are returned, not saved. Set SAVE_RESULTS=true in .env (or pass save=True to an
-API function) to keep timestamped JSON copies in ./results.
+Results are returned, not saved. Set SAVE_RESULTS=true in .env to keep timestamped
+JSON copies in ./results; nothing else turns saving on.
 
 Usage:
     from main import *

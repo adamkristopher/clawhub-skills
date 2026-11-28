@@ -10,7 +10,7 @@ import { getChannel } from './channels.js';
  * Video options
  */
 export interface VideoOptions {
-  /** Save to resultsDir as JSON (default: only if SAVE_RESULTS=true) */
+  /** false skips saving; results are saved only when SAVE_RESULTS=true */
   save?: boolean;
 }
 
@@ -19,7 +19,7 @@ export interface VideoOptions {
  */
 export interface ChannelVideosOptions {
   maxResults?: number;
-  /** Save to resultsDir as JSON (default: only if SAVE_RESULTS=true) */
+  /** false skips saving; results are saved only when SAVE_RESULTS=true */
   save?: boolean;
 }
 

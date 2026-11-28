@@ -24,7 +24,7 @@ export interface ReportOptions {
   filters?: Record<string, string>;
   orderBy?: string[];
   limit?: number;
-  /** Save to resultsDir as JSON (default: only if SAVE_RESULTS=true) */
+  /** false skips saving; results are saved only when SAVE_RESULTS=true */
   save?: boolean;
 }
 

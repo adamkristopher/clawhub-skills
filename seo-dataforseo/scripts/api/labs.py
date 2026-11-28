@@ -28,7 +28,7 @@ def get_keyword_overview(
         location_name: Target location
         language_name: Target language
         include_serp_info: Include SERP features data
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing comprehensive keyword metrics
@@ -87,7 +87,7 @@ def get_keyword_suggestions(
         include_seed_keyword: Include metrics for the seed keyword
         include_serp_info: Include SERP data for each keyword
         limit: Maximum results (max 1000)
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing keyword suggestions with metrics
@@ -149,7 +149,7 @@ def get_keyword_ideas(
         include_serp_info: Include SERP data
         closely_variants: Use phrase-match (True) vs broad-match (False)
         limit: Maximum results (max 1000)
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing keyword ideas with metrics
@@ -212,7 +212,7 @@ def get_related_keywords(
         include_seed_keyword: Include seed keyword metrics
         include_serp_info: Include SERP data
         limit: Maximum results (max 1000)
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing related keywords with metrics
@@ -268,7 +268,7 @@ def get_bulk_keyword_difficulty(
         keywords: List of keywords (max 1000)
         location_name: Target location
         language_name: Target language
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing keyword difficulty scores
@@ -322,7 +322,7 @@ def get_historical_search_volume(
         location_name: Target location
         language_name: Target language
         include_serp_info: Include SERP features
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing historical search volume with monthly breakdowns
@@ -375,7 +375,7 @@ def get_search_intent(
         keywords: List of keywords (max 1000)
         location_name: Target location
         language_name: Target language
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing search intent classifications
@@ -427,7 +427,7 @@ def get_domain_keywords(
         location_name: Target location
         language_name: Target language
         limit: Maximum results
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing keywords the domain ranks for
@@ -479,7 +479,7 @@ def get_competitors(
         location_name: Target location
         language_name: Target language
         limit: Maximum competitors to return
-        save: Save to ./results (None: only if SAVE_RESULTS=true)
+        save: False skips saving; results are saved only when SAVE_RESULTS=true
 
     Returns:
         Dict containing competitor domains and their metrics

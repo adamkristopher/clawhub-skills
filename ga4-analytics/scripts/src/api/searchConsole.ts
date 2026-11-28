@@ -22,7 +22,7 @@ export interface SearchAnalyticsOptions {
   dateRange?: string | SearchConsoleDateRange;
   rowLimit?: number;
   startRow?: number;
-  /** Save to resultsDir as JSON (default: only if SAVE_RESULTS=true) */
+  /** false skips saving; results are saved only when SAVE_RESULTS=true */
   save?: boolean;
 }
 

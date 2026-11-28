@@ -1,7 +1,7 @@
 ---
 name: ga4-analytics
-description: "Google Analytics 4, Search Console and Indexing API toolkit: site traffic, top pages, traffic sources, demographics, real-time visitors, search queries, SEO page performance, index status and re-index requests. Use when the user asks about their site's traffic, search queries or indexing. Uses the user's own Google service account from .env and reads data for one GA4 property and one Search Console site. Saves nothing to disk unless SAVE_RESULTS=true."
-version: 1.1.0
+description: "Google Analytics 4, Search Console and Indexing API toolkit: site traffic, top pages, traffic sources, demographics, real-time visitors, search queries, SEO page performance, index status, re-index requests, and (only with explicit confirmation) requests to remove a URL from Google's index. Use when the user asks about their site's traffic, search queries or indexing. Uses the user's own Google service account from .env for one GA4 property and one Search Console site. Saves nothing to disk unless SAVE_RESULTS=true."
+version: 1.1.1
 homepage: https://github.com/adamkristopher/clawhub-skills/tree/main/ga4-analytics
 metadata:
   openclaw:
@@ -33,7 +33,7 @@ metadata:
         description: Default report range, e.g. 30d.
       - name: SAVE_RESULTS
         required: false
-        description: Set to true to save every result as JSON under ./results. Off by default.
+        description: The only way to turn saving on - set to true to save results as JSON under ./results. Off by default. A call's save false can still skip saving.
       - name: RESULTS_DIR
         required: false
         description: Where saved results go if SAVE_RESULTS is true. Default ./results in the working directory.
@@ -47,7 +47,7 @@ metadata:
 - **Credentials:** a Google Cloud service account from `.env` in the working directory. Use **least privilege**: Viewer on the one GA4 property, and access to the one Search Console site. The Indexing API scope is needed only for `reindexUrls` / `requestIndexing`. Keep `.env` out of version control.
 - **What's sent:** your property ID, site URL, date ranges, and any URLs you ask to inspect or re-index.
 - **Changes it can make:** `reindexUrls` asks Google to recrawl URLs. `removeFromIndex` asks Google to **drop a URL from Search**; it refuses unless called with `{ confirm: true }`, and should only be used when the site owner asks to remove that exact URL. Everything else is read-only.
-- **Files:** nothing is written unless you opt in (below). Saved files are readable only by you (0600) and can only go in the `results/` folders listed below.
+- **Files:** nothing is written unless you set `SAVE_RESULTS=true`; no function argument can turn saving on. Saved files are readable only by you (0600) and can only go in the `results/` folders listed below.
 
 ## Setup
 
@@ -106,7 +106,7 @@ Run API functions. Each call hits the Google APIs and returns structured data to
 ### 2. Summarize
 Summarize the returned data for the user: tables, trends and recommendations. Write a summary file only if the user asks for one.
 
-**Saving (opt-in):** with `SAVE_RESULTS=true` in `.env`, or `save: true` on an API function, results are also saved as timestamped JSON in `results/{category}/` (`YYYYMMDD_HHMMSS__operation__extra_info.json`).
+**Saving (opt-in):** only with `SAVE_RESULTS=true` in `.env` are results also saved as timestamped JSON in `results/{category}/` (`YYYYMMDD_HHMMSS__operation__extra_info.json`).
 
 ## High-Level Functions
 
@@ -162,7 +162,7 @@ Default is `"30d"` (configurable via `GA4_DEFAULT_DATE_RANGE` in `.env`).
 
 ## Results Storage (only if you opt in)
 
-Off by default. With `SAVE_RESULTS=true` (or `save: true` on a call), results are saved to `results/` (or `RESULTS_DIR`) with this structure. Categories are fixed (`reports`, `realtime`, `searchconsole`, `indexing`, `metadata`, `summaries`): other names are refused, and `loadResult` only reads files inside `results/`.
+Off by default. Only with `SAVE_RESULTS=true` are results saved to `results/` (or `RESULTS_DIR`) with this structure. Categories are fixed (`reports`, `realtime`, `searchconsole`, `indexing`, `metadata`, `summaries`): other names are refused, and `loadResult` only reads files inside `results/`.
 
 ```
 results/
